@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="utf-8" />
+    <title>Preguntas Frecuentes - IGRAP</title>
+    <link rel="stylesheet" href="globals.css" />
+    <style>
+      body {
+        font-family: "Inter", Helvetica;
+        line-height: 1.6;
+        color: #191d20;
+        background-color: #ffffff;
+        margin: 0;
+        padding: 0;
+      }
+      
+      .container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 40px 20px;
+      }
+      
+      .header {
+        text-align: center;
+        margin-bottom: 40px;
+        padding: 20px 0;
+        border-bottom: 2px solid #ffa10b;
+      }
+      
+      .logo {
+        width: 200px;
+        height: auto;
+        margin-bottom: 20px;
+      }
+      
+      h1 {
+        color: #ffa10b;
+        font-size: 36px;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+      
+      .back-button {
+        display: inline-block;
+        background-color: #ffa10b;
+        color: white;
+        padding: 12px 24px;
+        text-decoration: none;
+        border-radius: 25px;
+        font-weight: 600;
+        margin-bottom: 30px;
+        transition: all 0.3s ease;
+      }
+      
+      .back-button:hover {
+        background-color: #ff8c00;
+        transform: translateY(-2px);
+        box-shadow: 0px 8px 20px rgba(255, 161, 11, 0.4);
+      }
+      
+      .faq-container {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+      
+      .faq-item {
+        background-color: #ffffff;
+        border: 2px solid #f0f0f0;
+        border-radius: 10px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+      }
+      
+      .faq-item:hover {
+        border-color: #ffa10b;
+        box-shadow: 0px 4px 15px rgba(255, 161, 11, 0.1);
+      }
+      
+      .faq-question {
+        background-color: #f8f9fa;
+        padding: 20px;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: 600;
+        font-size: 16px;
+        color: #191d20;
+        transition: all 0.3s ease;
+      }
+      
+      .faq-question:hover {
+        background-color: #fff3e0;
+        color: #ffa10b;
+      }
+      
+      .faq-question.active {
+        background-color: #ffa10b;
+        color: white;
+      }
+      
+      .faq-icon {
+        font-size: 20px;
+        font-weight: bold;
+        transition: transform 0.3s ease;
+      }
+      
+      .faq-question.active .faq-icon {
+        transform: rotate(45deg);
+      }
+      
+      .faq-answer {
+        padding: 0 20px;
+        max-height: 0;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        background-color: #ffffff;
+      }
+      
+      .faq-answer.active {
+        padding: 20px;
+        max-height: 500px;
+      }
+      
+      .faq-answer p {
+        margin: 0;
+        color: #191d20;
+        line-height: 1.6;
+      }
+      
+      .search-box {
+        margin-bottom: 30px;
+        position: relative;
+      }
+      
+      .search-input {
+        width: 100%;
+        padding: 15px 50px 15px 20px;
+        border: 2px solid #e0e0e0;
+        border-radius: 25px;
+        font-size: 16px;
+        font-family: "Inter", Helvetica;
+        transition: border-color 0.3s ease;
+        box-sizing: border-box;
+      }
+      
+      .search-input:focus {
+        outline: none;
+        border-color: #ffa10b;
+      }
+      
+      .search-icon {
+        position: absolute;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #ffa10b;
+        font-size: 20px;
+      }
+      
+      .no-results {
+        text-align: center;
+        padding: 40px;
+        color: #666;
+        font-style: italic;
+      }
+      
+      @media (max-width: 768px) {
+        .container {
+          padding: 20px 15px;
+        }
+        
+        h1 {
+          font-size: 28px;
+        }
+        
+        .logo {
+          width: 150px;
+        }
+        
+        .faq-question {
+          padding: 15px;
+          font-size: 14px;
+        }
+        
+        .faq-answer.active {
+          padding: 15px;
+        }
+        
+        .search-input {
+          padding: 12px 40px 12px 15px;
+          font-size: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <img src="https://c.animaapp.com/mfcy9taiuVd0tW/img/group-11.png" alt="IGRAP Logo" class="logo" />
+        <h1>PREGUNTAS FRECUENTES</h1>
+      </div>
+      
+      <a href="index.html" class="back-button">← Volver al Inicio</a>
+      
+      <div class="search-box">
+        <input type="text" class="search-input" id="searchInput" placeholder="Buscar pregunta...">
+        <span class="search-icon">🔍</span>
+      </div>
+      
+      <div class="faq-container" id="faqContainer">
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>1. ¿Dónde comprar los insumos por internet?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p>En Igrap.pe tu tienda online.</p>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>2. ¿Qué productos ofrece IGRAP?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p>En IGRAP importamos y comercializamos insumos y equipos para publicidad, como impresoras de gran formato, tintas, viniles, banners, lonas y mucho más.</p>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>3. ¿Las impresoras incluyen garantía?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p>Sí, todos nuestros equipos cuentan con garantía oficial que cubre defectos de fábrica. Además, ofrecemos servicio técnico y repuestos para asegurar la continuidad de tu producción.</p>
+          </div>
+        </div>
+        
+        <div class="  faq-item">
+          <div class="faq-question">
+            <span>4. ¿Ofrecen servicio técnico y repuestos?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p>Contamos con un equipo especializado en mantenimiento preventivo y correctivo, así como repuestos originales para garantizar la máxima vida útil de tus equipos.</p>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>5. ¿Puedo solicitar demostraciones de las impresoras?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p>Sí, ofrecemos demostraciones personalizadas para que conozcas el desempeño real de las impresoras antes de adquirirlas.</p>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>6. ¿Qué métodos de pago aceptan?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p>Aceptamos transferencias bancarias, depósitos, pagos con tarjeta y también ofrecemos facilidades de financiamiento en equipos seleccionados.</p>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>7. ¿Realizan envíos a todo el país?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p>Sí, realizamos envíos a nivel nacional. Trabajamos con transportadoras seguras para que tu pedido llegue en óptimas condiciones y en el menor tiempo posible.</p>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>8. ¿Las tintas y viniles son compatibles con todas las impresoras?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p>Nuestras tintas y materiales son originales y de alta calidad. Si tienes dudas sobre compatibilidad, nuestro equipo técnico te asesora para que elijas la opción adecuada.</p>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>9. ¿Puedo comprar al por mayor?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p>Sí, ofrecemos precios especiales y descuentos para compras mayoristas.</p>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>10. ¿Brindan capacitación en el uso de las impresoras?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p>Sí, al adquirir tu equipo te capacitamos en la instalación, configuración y operación para que lo aproveches al máximo desde el primer día.</p>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>11. ¿Cómo puedo ponerme en contacto con ustedes?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p>Puedes escribirnos a través de nuestro formulario web, WhatsApp o visitarnos en nuestros puntos de venta físicos.</p>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>12. ¿Cuánto tarda en llegar mi pedido?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p>El tiempo de entrega depende de tu ubicación. En Lima, el despacho suele tomar entre 1 y 4 horas hábiles. Para provincias, el envío varía entre 1 y 3 días hábiles según la transportadora.</p>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>13. ¿El envío tiene costo adicional?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p>No, el costo de envío no tiene ningún costo adicional en lima metropolitana. Para provincia, el costo lo cobra la transportara.</p>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>14. ¿Puedo programar la entrega en una fecha específica?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p>Sí, podemos coordinar la entrega para la fecha que más te convenga, siempre dentro de los horarios de despacho establecidos.</p>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>15. ¿Cómo puedo hacer el seguimiento de mi pedido?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p>Sí, puedes consultar al número de WhatsApp como va tu pedido en lima metropolitana y para provincias te enviaremos un número de guía o tracking una vez que tu pedido sea despachado, para que puedas verificar el estado de tu envío en todo momento.</p>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>16. ¿Qué pasa si el producto llega dañado?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p>En caso de que tu pedido presente daños por transporte, debes comunicarte con nosotros de inmediato para activar el proceso de garantía y reemplazo.</p>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>17. ¿Hacen envíos internacionales?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p>No, actualmente nuestros envíos se realizan a todo el Perú.</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="no-results" id="noResults" style="display: none;">
+        <p>No se encontraron preguntas que coincidan con tu búsqueda.</p>
+      </div>
+    </div>
+    
+    <script>
+      // FAQ Toggle functionality
+      document.querySelectorAll('.faq-question').forEach(question => {
+        question.addEventListener('click', function() {
+          const answer = this.nextElementSibling;
+          const isActive = this.classList.contains('active');
+          
+          // Close all other FAQs
+          document.querySelectorAll('.faq-question').forEach(q => {
+            q.classList.remove('active');
+            q.nextElementSibling.classList.remove('active');
+          });
+          
+          // Toggle current FAQ
+          if (!isActive) {
+            this.classList.add('active');
+            answer.classList.add('active');
+          }
+        });
+      });
+      
+      // Search functionality
+      const searchInput = document.getElementById('searchInput');
+      const faqContainer = document.getElementById('faqContainer');
+      const noResults = document.getElementById('noResults');
+      
+      searchInput.addEventListener('input', function() {
+        const searchTerm = this.value.toLowerCase();
+        const faqItems = document.querySelectorAll('.faq-item');
+        let visibleCount = 0;
+        
+        faqItems.forEach(item => {
+          const question = item.querySelector('.faq-question span').textContent.toLowerCase();
+          const answer = item.querySelector('.faq-answer p').textContent.toLowerCase();
+          
+          if (question.includes(searchTerm) || answer.includes(searchTerm)) {
+            item.style.display = 'block';
+            visibleCount++;
+          } else {
+            item.style.display = 'none';
+          }
+        });
+        
+        if (visibleCount === 0 && searchTerm !== '') {
+          noResults.style.display = 'block';
+          faqContainer.style.display = 'none';
+        } else {
+          noResults.style.display = 'none';
+          faqContainer.style.display = 'flex';
+        }
+      });
+    </script>
+  </body>
+</html>

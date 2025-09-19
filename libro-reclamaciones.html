@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="utf-8" />
+    <title>Libro de Reclamaciones - IGRAP</title>
+    <link rel="stylesheet" href="globals.css" />
+    <style>
+      body {
+        font-family: "Inter", Helvetica;
+        line-height: 1.6;
+        color: #191d20;
+        background-color: #ffffff;
+        margin: 0;
+        padding: 0;
+      }
+      
+      .container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 40px 20px;
+      }
+      
+      .header {
+        text-align: center;
+        margin-bottom: 40px;
+        padding: 20px 0;
+        border-bottom: 2px solid #ffa10b;
+      }
+      
+      .logo {
+        width: 200px;
+        height: auto;
+        margin-bottom: 20px;
+      }
+      
+      h1 {
+        color: #ffa10b;
+        font-size: 36px;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+      
+      h2 {
+        color: #ffa10b;
+        font-size: 24px;
+        font-weight: 600;
+        margin-top: 30px;
+        margin-bottom: 15px;
+      }
+      
+      .back-button {
+        display: inline-block;
+        background-color: #ffa10b;
+        color: white;
+        padding: 12px 24px;
+        text-decoration: none;
+        border-radius: 25px;
+        font-weight: 600;
+        margin-bottom: 30px;
+        transition: all 0.3s ease;
+      }
+      
+      .back-button:hover {
+        background-color: #ff8c00;
+        transform: translateY(-2px);
+        box-shadow: 0px 8px 20px rgba(255, 161, 11, 0.4);
+      }
+      
+      .form-section {
+        background-color: #f8f9fa;
+        padding: 30px;
+        border-radius: 10px;
+        margin: 20px 0;
+        border-left: 4px solid #ffa10b;
+      }
+      
+      .form-group {
+        margin-bottom: 20px;
+      }
+      
+      label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 5px;
+        color: #191d20;
+      }
+      
+      .required {
+        color: #ff4444;
+      }
+      
+      input, select, textarea {
+        width: 100%;
+        padding: 12px;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        font-family: "Inter", Helvetica;
+        font-size: 14px;
+        transition: border-color 0.3s ease;
+        box-sizing: border-box;
+      }
+      
+      input:focus, select:focus, textarea:focus {
+        outline: none;
+        border-color: #ffa10b;
+      }
+      
+      textarea {
+        height: 120px;
+        resize: vertical;
+      }
+      
+      .form-row {
+        display: flex;
+        gap: 15px;
+      }
+      
+      .form-row .form-group {
+        flex: 1;
+      }
+      
+      .checkbox-group {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      
+      .checkbox-group input[type="checkbox"] {
+        width: auto;
+      }
+      
+      .submit-button {
+        background-color: #ffa10b;
+        color: white;
+        padding: 15px 30px;
+        border: none;
+        border-radius: 25px;
+        font-weight: 600;
+        font-size: 16px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-right: 15px;
+      }
+      
+      .submit-button:hover {
+        background-color: #ff8c00;
+        transform: translateY(-2px);
+        box-shadow: 0px 8px 20px rgba(255, 161, 11, 0.4);
+      }
+      
+      .cancel-button {
+        background-color: #6c757d;
+        color: white;
+        padding: 15px 30px;
+        border: none;
+        border-radius: 25px;
+        font-weight: 600;
+        font-size: 16px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+      
+      .cancel-button:hover {
+        background-color: #5a6268;
+        transform: translateY(-2px);
+      }
+      
+      .company-info {
+        background-color: #fff3e0;
+        padding: 20px;
+        border-radius: 10px;
+        margin: 20px 0;
+        border-left: 4px solid #ffa10b;
+      }
+      
+      @media (max-width: 768px) {
+        .container {
+          padding: 20px 15px;
+        }
+        
+        .form-section {
+          padding: 20px;
+        }
+        
+        .form-row {
+          flex-direction: column;
+          gap: 0;
+        }
+        
+        h1 {
+          font-size: 28px;
+        }
+        
+        .logo {
+          width: 150px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <img src="https://c.animaapp.com/mfcy9taiuVd0tW/img/group-11.png" alt="IGRAP Logo" class="logo" />
+        <h1>LIBRO DE RECLAMACIONES</h1>
+      </div>
+      
+      <a href="index.html" class="back-button">← Volver al Inicio</a>
+      
+      <form id="reclamacionesForm" action="https://formspree.io/f/myzdqldk" method="POST">
+        <div class="form-section">
+          <h2>1. IDENTIFICACIÓN EMPRESA</h2>
+          <div class="company-info">
+            <p><strong>Empresa:</strong> IMPORT GRAPHIC PRIME S.A.C.</p>
+            <p><strong>RUC:</strong> [Número de RUC]</p>
+            <p><strong>Dirección Fiscal:</strong> Av. Garcilazo de la Vega 1132, Cercado de Lima, Perú</p>
+            <p><strong>Fecha de Registro:</strong> <span id="currentDate"></span></p>
+          </div>
+        </div>
+        
+        <div class="form-section">
+          <h2>2. CONSUMIDOR RECLAMANTE</h2>
+          
+          <div class="form-group">
+            <label for="tipoDocumento">Seleccione Documento de Identidad: <span class="required">*</span></label>
+            <select id="tipoDocumento" name="tipoDocumento" required>
+              <option value="">Seleccionar...</option>
+              <option value="DNI">DNI</option>
+              <option value="CE">Carné de Extranjería</option>
+              <option value="PASAPORTE">Pasaporte</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="documento">Documento de Identidad: <span class="required">*</span></label>
+            <input type="text" id="documento" name="documento" required />
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nombres">Nombres: <span class="required">*</span></label>
+              <input type="text" id="nombres" name="nombres" required />
+            </div>
+            <div class="form-group">
+              <label for="apellidos">Apellidos: <span class="required">*</span></label>
+              <input type="text" id="apellidos" name="apellidos" required />
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="direccion">Dirección: <span class="required">*</span></label>
+            <input type="text" id="direccion" name="direccion" required />
+          </div>
+          
+          <div class="form-group">
+            <label for="email">Email: <span class="required">*</span></label>
+            <input type="email" id="email" name="email" required />
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="telefonoCelular">Teléfono Celular: <span class="required">*</span></label>
+              <input type="tel" id="telefonoCelular" name="telefonoCelular" required />
+            </div>
+            <div class="form-group">
+              <label for="telefonoFijo">Teléfono Fijo:</label>
+              <input type="tel" id="telefonoFijo" name="telefonoFijo" />
+            </div>
+          </div>
+          
+          <div class="checkbox-group">
+            <input type="checkbox" id="menorEdad" name="menorEdad" />
+            <label for="menorEdad">Marcar en caso el reclamante sea menor de edad</label>
+          </div>
+          
+          <div class="form-group" id="apoderadoGroup" style="display: none;">
+            <label for="apoderado">Nombre y Apellidos de Apoderado del menor de edad:</label>
+            <input type="text" id="apoderado" name="apoderado" />
+          </div>
+        </div>
+        
+        <div class="form-section">
+          <h2>3. DEFINICIÓN DE BIEN O SERVICIO</h2>
+          
+          <div class="form-group">
+            <label for="tipoBien">Seleccione Bien contratado: <span class="required">*</span></label>
+            <select id="tipoBien" name="tipoBien" required>
+              <option value="">Seleccionar...</option>
+              <option value="PRODUCTO">PRODUCTO</option>
+              <option value="SERVICIO">SERVICIO</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="descripcion">Descripción: <span class="required">*</span></label>
+            <textarea id="descripcion" name="descripcion" required placeholder="Describa el producto o servicio"></textarea>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="moneda">Moneda:</label>
+              <select id="moneda" name="moneda">
+                <option value="PEN">Soles (S/)</option>
+                <option value="USD">Dólares (US$)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="importe">Importe:</label>
+              <input type="number" id="importe" name="importe" step="0.01" />
+            </div>
+          </div>
+        </div>
+        
+        <div class="form-section">
+          <h2>4. DETALLE DE QUEJA/RECLAMO</h2>
+          
+          <div class="form-group">
+            <label for="tipo">Seleccione Tipo: <span class="required">*</span></label>
+            <select id="tipo" name="tipo" required>
+              <option value="">Seleccionar...</option>
+              <option value="QUEJA">QUEJA</option>
+              <option value="RECLAMO">RECLAMO</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="motivo">Seleccione Motivo: <span class="required">*</span></label>
+            <select id="motivo" name="motivo" required>
+              <option value="">Seleccionar...</option>
+              <option value="PRODUCTO_DEFECTUOSO">Producto Defectuoso</option>
+              <option value="SERVICIO_INADECUADO">Servicio Inadecuado</option>
+              <option value="DEMORA_ENTREGA">Demora en Entrega</option>
+              <option value="ATENCION_CLIENTE">Atención al Cliente</option>
+              <option value="FACTURACION">Facturación</option>
+              <option value="OTROS">Otros</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="detalle">Cuéntenos lo ocurrido: <span class="required">*</span></label>
+            <textarea id="detalle" name="detalle" required placeholder="Describa detalladamente su queja o reclamo"></textarea>
+          </div>
+        </div>
+        
+        <div class="form-section">
+          <h2>5. CONFIRMACIÓN DE REGISTRO EN EL LIBRO DE RECLAMACIONES</h2>
+          
+          <div class="checkbox-group">
+            <input type="checkbox" id="confirmacion" name="confirmacion" required />
+            <label for="confirmacion">CONFIRMO EL REGISTRO EN EL LIBRO DE RECLAMACIONES <span class="required">*</span></label>
+          </div>
+          
+          <p style="margin-top: 20px; font-size: 14px; color: #666;">
+            <span class="required">*</span> Campos obligatorios
+          </p>
+        </div>
+        
+        <div style="text-align: center; margin-top: 30px;">
+          <button type="submit" class="submit-button">Enviar Registro</button>
+          <button type="button" class="cancel-button" onclick="window.location.href='index.html'">Cancelar/Salir</button>
+        </div>
+      </form>
+    </div>
+    
+    <script>
+      // Set current date
+      document.getElementById('currentDate').textContent = new Date().toLocaleDateString('es-PE');
+      
+      // Show/hide apoderado field based on menor de edad checkbox
+      document.getElementById('menorEdad').addEventListener('change', function() {
+        const apoderadoGroup = document.getElementById('apoderadoGroup');
+        if (this.checked) {
+          apoderadoGroup.style.display = 'block';
+          document.getElementById('apoderado').required = true;
+        } else {
+          apoderadoGroup.style.display = 'none';
+          document.getElementById('apoderado').required = false;
+        }
+      });
+      
+      // Form submission
+      document.getElementById('reclamacionesForm').addEventListener('submit', function(e) {
+        // Basic validation
+        const requiredFields = this.querySelectorAll('[required]');
+        let isValid = true;
+        
+        requiredFields.forEach(field => {
+          if (!field.value.trim()) {
+            field.style.borderColor = '#ff4444';
+            isValid = false;
+          } else {
+            field.style.borderColor = '#e0e0e0';
+          }
+        });
+        
+        if (!isValid) {
+          e.preventDefault();
+          alert('Por favor, complete todos los campos obligatorios.');
+          return false;
+        }
+        
+        // If validation passes, show success message and let form submit
+        setTimeout(() => {
+          alert('Su reclamo ha sido registrado exitosamente. Nos pondremos en contacto con usted a la brevedad.');
+        }, 100);
+      });
+    </script>
+  </body>
+</html>
